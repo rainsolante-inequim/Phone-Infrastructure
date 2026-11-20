@@ -1,0 +1,96 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+  background: #15171c;
+  color: #f0f0f0;
+}
+
+#viewer {
+  flex: 1;
+  min-width: 0;
+}
+
+#viewer canvas {
+  display: block;
+}
+
+#panel {
+  width: 320px;
+  padding: 20px;
+  overflow-y: auto;
+  background: #1e2128;
+  border-left: 1px solid #333845;
+}
+
+#panel h2 {
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+#part-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.part-button {
+  padding: 8px 12px;
+  border: 1px solid #3a4050;
+  border-radius: 8px;
+  background: #2a2e38;
+  color: #f0f0f0;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.part-button:hover {
+  background: #3a4050;
+}
+
+.part-button.active {
+  background: #4f8cff;
+  border-color: #4f8cff;
+  color: #ffffff;
+}
+
+#description-box {
+  padding: 16px;
+  border-radius: 10px;
+  background: #15171c;
+}
+
+#description-box h3 {
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+#description-box p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #c8ccd4;
+}
+
+@media (max-width: 800px) {
+  body {
+    flex-direction: column;
+    height: auto;
+  }
+
+  #viewer {
+    height: 60vh;
+  }
+
+  #panel {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid #333845;
+  }
+}
