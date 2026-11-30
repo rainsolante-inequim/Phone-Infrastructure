@@ -1,85 +1,9 @@
 const viewer = document.getElementById("viewer");
+const categoryBox = document.getElementById("category-list");
+const partBox = document.getElementById("part-list");
+const nameBox = document.getElementById("part-name");
+const textBox = document.getElementById("part-text");
 
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x30343f);
-
-const camera = new THREE.PerspectiveCamera(45, viewer.clientWidth / viewer.clientHeight, 0.1, 100);
-camera.position.set(0, 0, 9);
-
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setSize(viewer.clientWidth, viewer.clientHeight);
-renderer.setPixelRatio(window.devicePixelRatio);
-renderer.outputEncoding = THREE.sRGBEncoding;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-viewer.appendChild(renderer.domElement);
-
-const controls = new THREE.OrbitControls(camera, renderer.domElement);
-controls.enablePan = false;
-controls.enableDamping = true;
-controls.minDistance = 4;
-controls.maxDistance = 15;
-controls.autoRotate = true;
-controls.autoRotateSpeed = 1.5;
-
-const pmrem = new THREE.PMREMGenerator(renderer);
-const studio = new THREE.Scene();
-studio.background = new THREE.Color(0x0c0d10);
-
-function addPanel(width, height, x, y, z, rotX, rotY, brightness) {
-  const panel = new THREE.Mesh(
-    new THREE.PlaneGeometry(width, height),
-    new THREE.MeshBasicMaterial({
-      color: new THREE.Color(brightness, brightness, brightness),
-      side: THREE.DoubleSide
-    })
-  );
-  panel.position.set(x, y, z);
-  panel.rotation.set(rotX, rotY, 0);
-  studio.add(panel);
-}
-
-addPanel(10, 6, 0, 9, 0, Math.PI / 2, 0, 6);
-addPanel(6, 8, -9, 0, 0, 0, Math.PI / 2, 4);
-addPanel(6, 8, 9, 0, 0, 0, Math.PI / 2, 4);
-addPanel(8, 4, 2, 2, 9, 0, 0, 5);
-addPanel(8, 4, -2, 2, -9, 0, 0, 5);
-
-scene.environment = pmrem.fromScene(studio).texture;
-
-const keyLight = new THREE.DirectionalLight(0xffffff, 0.8);
-keyLight.position.set(3, 6, 5);
-keyLight.castShadow = true;
-keyLight.shadow.mapSize.set(2048, 2048);
-keyLight.shadow.camera.left = -5;
-keyLight.shadow.camera.right = 5;
-keyLight.shadow.camera.top = 5;
-keyLight.shadow.camera.bottom = -5;
-keyLight.shadow.camera.near = 0.5;
-keyLight.shadow.camera.far = 20;
-keyLight.shadow.bias = -0.0005;
-keyLight.shadow.normalBias = 0.02;
-scene.add(keyLight);
-
-const backLight = new THREE.DirectionalLight(0xffffff, 0.7);
-backLight.position.set(-3, 4, -6);
-scene.add(backLight);
-
-const ground = new THREE.Mesh(
-  new THREE.PlaneGeometry(30, 30),
-  new THREE.ShadowMaterial({ opacity: 0.35 })
-);
-ground.rotation.x = -Math.PI / 2;
-ground.position.y = -1.76;
-ground.receiveShadow = true;
-scene.add(ground);
-
-const finish = {
-  display: { roughness: 0.05, metalness: 0.0 },
-  back:    { roughness: 0.4,  metalness: 0.0, color: [0.06, 0.06, 0.065] },
-  frame:   { roughness: 0.35, metalness: 0.9 }
-};
 const descriptions = {
   display: { label: "Display", text: "The display is the touchscreen on the front. It shows everything you see and senses your finger touches. A layer of tiny pixels under the glass makes the picture." },
   back: { label: "Back cover", text: "The back cover protects the parts inside from dust, scratches and knocks. It is usually made of glass or plastic. On phones with wireless charging, it must let the charging signal pass through." },
@@ -101,65 +25,86 @@ const descriptions = {
   storage: { label: "Storage", text: "The storage chip keeps your files, photos, apps and the operating system. Unlike RAM, it keeps its data when the phone is off. It is the number you see as 128 GB or 256 GB." }
 };
 
+const categories = {
+  "Shell": ["display", "back", "frame"],
+  "Energy": ["battery", "coil", "port"],
+  "Brain": ["board", "soc", "ram", "storage"],
+  "Cameras": ["camera", "frontcam"],
+  "Controls": ["sim", "speaker", "mic", "vibration"]
+};
 const parts = {};
-let activeName = null;
-const listDiv = document.getElementById("part-list");
-const nameBox = document.getElementById("part-name");
-const textBox = document.getElementById("part-text");
+let selectedName = null;
+let currentCategory = "Shell";
 
-function setOpacity(object, opacity) {
-  object.traverse(function (child) {
-    if (child.isMesh) {
-      const materials = Array.isArray(child.material) ? child.material : [child.material];
-      materials.forEach(function (material) {
-        material.transparent = opacity < 1;
-        material.opacity = opacity;
-        material.depthWrite = opacity === 1;
-        material.needsUpdate = true;
-      });
-    }
-  });
-}
+const scene = new THREE.Scene();
 
-function selectPart(name) {
-  if (activeName === name) {
-    activeName = null;
-    Object.keys(parts).forEach(function (key) {
-      setOpacity(parts[key], 1);
-    });
-    nameBox.textContent = "Select a part";
-    textBox.textContent = "Pick a part from the list to see what it does.";
-  } else {
-    activeName = name;
-    Object.keys(parts).forEach(function (key) {
-      setOpacity(parts[key], key === name ? 1 : 0.12);
-    });
-    nameBox.textContent = descriptions[name].label;
-    textBox.textContent = descriptions[name].text;
-  }
-  document.querySelectorAll(".part-button").forEach(function (button) {
-    button.classList.toggle("active", button.dataset.name === activeName);
-  });
-}
+const camera = new THREE.PerspectiveCamera(45, viewer.clientWidth / viewer.clientHeight, 0.1, 100);
+camera.position.set(0, 0, 9);
 
-function setupParts() {
-  phone.children.forEach(function (child) {
-    if (descriptions[child.name]) {
-      parts[child.name] = child;
-    }
-  });
-  console.log("Parts found:", Object.keys(parts).length);
-  Object.keys(descriptions).forEach(function (name) {
-    const button = document.createElement("button");
-    button.className = "part-button";
-    button.textContent = descriptions[name].label;
-    button.dataset.name = name;
-    button.addEventListener("click", function () {
-      selectPart(name);
-    });
-    listDiv.appendChild(button);
-  });
-} 
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setSize(viewer.clientWidth, viewer.clientHeight);
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true;
+viewer.appendChild(renderer.domElement);
+
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enablePan = false;
+controls.enableDamping = true;
+controls.minDistance = 1.5;
+controls.maxDistance = 15;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 1.5;
+
+const studio = new THREE.Scene();
+studio.background = new THREE.Color(0x0c0d10);
+
+const panels = [
+  [10, 6, 0, 9, 0, Math.PI / 2, 0, 6],
+  [6, 8, -9, 0, 0, 0, Math.PI / 2, 4],
+  [6, 8, 9, 0, 0, 0, Math.PI / 2, 4],
+  [8, 4, 2, 2, 9, 0, 0, 5],
+  [8, 4, -2, 2, -9, 0, 0, 5]
+];
+
+panels.forEach(function (p) {
+  const panel = new THREE.Mesh(
+    new THREE.PlaneGeometry(p[0], p[1]),
+    new THREE.MeshBasicMaterial({ color: new THREE.Color(p[7], p[7], p[7]), side: THREE.DoubleSide })
+  );
+  panel.position.set(p[2], p[3], p[4]);
+  panel.rotation.set(p[5], p[6], 0);
+  studio.add(panel);
+});
+
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(studio).texture;
+
+const keyLight = new THREE.DirectionalLight(0xffffff, 0.8);
+keyLight.position.set(3, 6, 5);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(2048, 2048);
+keyLight.shadow.camera.left = -5;
+keyLight.shadow.camera.right = 5;
+keyLight.shadow.camera.top = 5;
+keyLight.shadow.camera.bottom = -5;
+keyLight.shadow.bias = -0.0005;
+keyLight.shadow.normalBias = 0.02;
+scene.add(keyLight);
+
+const backLight = new THREE.DirectionalLight(0xffffff, 0.7);
+backLight.position.set(-3, 4, -6);
+scene.add(backLight);
+
+const ground = new THREE.Mesh(
+  new THREE.PlaneGeometry(30, 30),
+  new THREE.ShadowMaterial({ opacity: 0.35 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.position.y = -1.76;
+ground.receiveShadow = true;
+scene.add(ground);
+
 let phone;
 const loader = new THREE.GLTFLoader();
 loader.load(
@@ -167,26 +112,112 @@ loader.load(
   function (gltf) {
     phone = gltf.scene;
     scene.add(phone);
+
     phone.traverse(function (child) {
+      if (descriptions[child.name] && !parts[child.name]) {
+        parts[child.name] = child;
+      }
       if (child.isMesh) {
-        console.log(child.name);
         child.castShadow = true;
         child.receiveShadow = true;
-        if (finish[child.name]) {
-          child.material.roughness = finish[child.name].roughness;
-          child.material.metalness = finish[child.name].metalness;
-          if (finish[child.name].color) {
-            child.material.color.setRGB(finish[child.name].color[0], finish[child.name].color[1], finish[child.name].color[2]);
-          }
+        if (child.name === "display") {
+          child.material.roughness = 0.05;
+        }
+        if (child.name === "back") {
+          child.material.roughness = 0.4;
+          child.material.color.setRGB(0.06, 0.06, 0.065);
+        }
+        if (child.name === "frame") {
+          child.material.roughness = 0.35;
+          child.material.metalness = 0.9;
         }
       }
-        setupParts();});
+    });
+
+    console.log("Parts found:", Object.keys(parts).length);
+    makeCategoryButtons();
+    showCategory("Shell");
   },
   undefined,
   function (error) {
     console.error(error);
   }
 );
+
+function focusOn(part) {
+  const direction = camera.position.clone().sub(controls.target).normalize();
+  let center = new THREE.Vector3(0, 0, 0);
+  let distance = 9;
+
+  if (part) {
+    const box = new THREE.Box3().setFromObject(part);
+    center = box.getCenter(new THREE.Vector3());
+    const size = box.getSize(new THREE.Vector3());
+    distance = Math.max(size.x, size.y, size.z) * 2.5;
+    distance = Math.max(distance, 2);
+  }
+
+  controls.target.copy(center);
+  camera.position.copy(center).add(direction.multiplyScalar(distance));
+}
+
+function selectPart(name) {
+  if (selectedName === name) {
+    selectedName = null;
+  } else {
+    selectedName = name;
+  }
+
+  for (const key in parts) {
+    parts[key].visible = selectedName === null || key === selectedName;
+  }
+
+  if (selectedName === null) {
+    nameBox.textContent = "Select a part";
+    textBox.textContent = "Pick a part from the list to see what it does.";
+    focusOn(null);
+  } else {
+    nameBox.textContent = descriptions[name].label;
+    textBox.textContent = descriptions[name].text;
+    focusOn(parts[name]);
+  }
+
+  showCategory(currentCategory);
+}
+
+function makeCategoryButtons() {
+  for (const categoryName in categories) {
+    const button = document.createElement("button");
+    button.className = "category-button";
+    button.textContent = categoryName;
+    button.onclick = function () {
+      showCategory(categoryName);
+    };
+    categoryBox.appendChild(button);
+  }
+}
+
+function showCategory(categoryName) {
+  currentCategory = categoryName;
+  partBox.innerHTML = "";
+
+  categories[categoryName].forEach(function (partName) {
+    const button = document.createElement("button");
+    button.className = "part-button";
+    button.textContent = descriptions[partName].label;
+    button.onclick = function () {
+      selectPart(partName);
+    };
+    if (partName === selectedName) {
+      button.classList.add("active");
+    }
+    partBox.appendChild(button);
+  });
+
+  categoryBox.querySelectorAll(".category-button").forEach(function (button) {
+    button.classList.toggle("active", button.textContent === categoryName);
+  });
+}
 
 function animate() {
   requestAnimationFrame(animate);
