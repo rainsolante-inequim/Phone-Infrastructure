@@ -7,31 +7,17 @@ const textBox = document.getElementById("part-text");
 const descriptions = {
   display: { label: "Display", text: "The display is the touchscreen on the front. It shows everything you see and senses your finger touches. A layer of tiny pixels under the glass makes the picture." },
   back: { label: "Back cover", text: "The back cover protects the parts inside from dust, scratches and knocks. It is usually made of glass or plastic. On phones with wireless charging, it must let the charging signal pass through." },
-  frame: { label: "Frame", text: "The frame is the rim around the phone. It holds the display, back cover and inner parts together and keeps the phone rigid. Openings for the buttons, charger, speaker and microphone are cut into it." },
+  frame: { label: "Frame", text: "The frame is the rim around the phone. It holds the display, back cover and inner parts together and keeps the phone rigid. Openings for the charger, speaker and microphone are cut into it." },
   battery: { label: "Battery", text: "The battery stores the electrical energy that powers the phone. Most phones use a flat lithium-ion battery. It is charged through the charging port or wirelessly." },
-  board: { label: "Motherboard", text: "The motherboard is the main circuit board. It connects the processor, memory, storage and other parts so they can work together. It carries power and signals between them." },
-  soc: { label: "Processor (SoC)", text: "The SoC, or system on a chip, is the brain of the phone. It runs the apps and the operating system and handles graphics and connections. Putting these functions on one chip saves space and power." },
-  camera: { label: "Back camera", text: "The back camera takes photos and videos. Its lenses focus light onto an image sensor. The flash next to it adds light in dark places." },
-  frontcam: { label: "Front camera", text: "The front camera sits in a small hole in the screen. It is used for selfies and video calls. On some phones it also helps with face unlock." },
-  port: { label: "Charging port", text: "The charging port is the USB-C socket at the bottom. It charges the battery, transfers data and connects accessories like headphones." },
-  speaker: { label: "Speaker", text: "The speaker plays sound such as music, ringtones and the other person's voice on speakerphone. It turns electrical signals into vibrations of the air." },
-  mic: { label: "Microphone", text: "The microphone picks up your voice for calls, recordings and voice assistants. It turns sound into an electrical signal the phone can process." },
-  sim: { label: "SIM tray", text: "The SIM tray holds the SIM card. The SIM card identifies you to the mobile network so you can call, text and use mobile data. The tray slides out of the side of the frame." },
-  power: { label: "Power button", text: "The power button turns the screen on and off, and turns the phone on or off when held. It sits on the side, where your thumb can reach it." },
-  volume: { label: "Volume buttons", text: "The volume buttons raise and lower the sound. They sit on the side of the frame. In some apps they also work as a camera shutter." },
-  vibration: { label: "Vibration motor", text: "The vibration motor makes the phone buzz for calls, alerts and touch feedback. It moves a small weight to shake the phone." },
   coil: { label: "Wireless charging coil", text: "The wireless charging coil is a flat spiral of copper wire behind the back cover. It picks up energy from a charging pad without a cable. This is called inductive charging." },
-  ram: { label: "RAM", text: "RAM is the short-term memory of the phone. It holds the apps and data you are using right now so the processor can reach them quickly. It is cleared when the phone turns off." },
-  storage: { label: "Storage", text: "The storage chip keeps your files, photos, apps and the operating system. Unlike RAM, it keeps its data when the phone is off. It is the number you see as 128 GB or 256 GB." }
+  port: { label: "Charging port", text: "The charging port is the USB-C socket at the bottom. It charges the battery, transfers data and connects accessories like headphones." }
 };
 
 const categories = {
   "Shell": ["display", "back", "frame"],
-  "Energy": ["battery", "coil", "port"],
-  "Brain": ["board", "soc", "ram", "storage"],
-  "Cameras": ["camera", "frontcam"],
-  "Controls": ["sim", "speaker", "mic", "vibration"]
+  "Power": ["battery", "coil", "port"]
 };
+
 const parts = {};
 let selectedName = null;
 let currentCategory = "Shell";
@@ -105,15 +91,28 @@ ground.position.y = -1.76;
 ground.receiveShadow = true;
 scene.add(ground);
 
+function isInsidePart(node) {
+  let current = node;
+  while (current) {
+    if (descriptions[current.name]) {
+      return true;
+    }
+    current = current.parent;
+  }
+  return false;
+}
+
 let phone;
 const loader = new THREE.GLTFLoader();
 loader.load(
-  "phone.glb",
+  "phone.glb?v=" + Date.now(),
   function (gltf) {
     phone = gltf.scene;
     scene.add(phone);
 
+    const names = [];
     phone.traverse(function (child) {
+      names.push(child.name);
       if (descriptions[child.name] && !parts[child.name]) {
         parts[child.name] = child;
       }
@@ -131,9 +130,13 @@ loader.load(
           child.material.roughness = 0.35;
           child.material.metalness = 0.9;
         }
+        if (!isInsidePart(child)) {
+          child.visible = false;
+        }
       }
     });
 
+    console.log("Names in the file:", names);
     console.log("Parts found:", Object.keys(parts).length);
     makeCategoryButtons();
     showCategory("Shell");
@@ -144,8 +147,10 @@ loader.load(
   }
 );
 
-function focusOn(part) {
-  const direction = camera.position.clone().sub(controls.target).normalize();
+const backSide = ["battery", "coil"];
+
+function focusOn(part, name) {
+  let direction = camera.position.clone().sub(controls.target).normalize();
   let center = new THREE.Vector3(0, 0, 0);
   let distance = 9;
 
@@ -155,6 +160,9 @@ function focusOn(part) {
     const size = box.getSize(new THREE.Vector3());
     distance = Math.max(size.x, size.y, size.z) * 2.5;
     distance = Math.max(distance, 2);
+    if (backSide.indexOf(name) !== -1) {
+      direction = new THREE.Vector3(0, 0.3, -1).normalize();
+    }
   }
 
   controls.target.copy(center);
@@ -179,7 +187,7 @@ function selectPart(name) {
   } else {
     nameBox.textContent = descriptions[name].label;
     textBox.textContent = descriptions[name].text;
-    focusOn(parts[name]);
+    focusOn(parts[name], name);
   }
 
   showCategory(currentCategory);
