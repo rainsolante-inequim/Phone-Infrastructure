@@ -10,12 +10,17 @@ const descriptions = {
   frame: { label: "Frame", text: "The frame is the rim around the phone. It holds the display, back cover and inner parts together and keeps the phone rigid. Openings for the charger, speaker and microphone are cut into it." },
   battery: { label: "Battery", text: "The battery stores the electrical energy that powers the phone. Most phones use a flat lithium-ion battery. It is charged through the charging port or wirelessly." },
   coil: { label: "Wireless charging coil", text: "The wireless charging coil is a flat spiral of copper wire behind the back cover. It picks up energy from a charging pad without a cable. This is called inductive charging." },
-  port: { label: "Charging port", text: "The charging port is the USB-C socket at the bottom. It charges the battery, transfers data and connects accessories like headphones." }
+  port: { label: "Charging port", text: "The charging port is the USB-C socket at the bottom. It charges the battery, transfers data and connects accessories like headphones."},
+  board: { label: "Motherboard", text: "The motherboard is the main circuit board. It connects the processor, memory, storage and other parts so they can work together. It carries power and signals between them." },
+  soc: { label: "Processor (CPU / SoC)", text: "The SoC, or system on a chip, is the brain of the phone. It holds the CPU, which runs the apps and the operating system, together with the graphics and modem circuits on one chip. The four blue squares on the model show the CPU cores." },
+  ram: { label: "RAM", text: "RAM is the short-term memory of the phone. It holds the apps and data you are using right now so the processor can reach them quickly. It is cleared when the phone turns off." },
+  storage: { label: "Storage", text: "The storage chip keeps your files, photos, apps and the operating system. Unlike RAM, it keeps its data when the phone is off. It is the number you see as 128 GB or 256 GB." }
 };
 
 const categories = {
   "Shell": ["display", "back", "frame"],
-  "Power": ["battery", "coil", "port"]
+  "Power": ["battery", "coil", "port"],
+  "Brain": ["board", "soc", "ram", "storage"]
 };
 
 const parts = {};
@@ -138,6 +143,7 @@ loader.load(
 
     console.log("Names in the file:", names);
     console.log("Parts found:", Object.keys(parts).length);
+    document.getElementById("part-count").textContent = Object.keys(parts).length;
     makeCategoryButtons();
     showCategory("Shell");
   },

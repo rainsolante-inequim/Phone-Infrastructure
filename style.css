@@ -124,7 +124,7 @@ body {
 
 #category-list {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
   gap: 8px;
   margin-bottom: 16px;
 }
@@ -134,12 +134,12 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  padding: 10px 4px;
+  padding: 12px 8px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--surface-2);
   color: var(--muted);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 500;
   cursor: pointer;
 }
