@@ -14,13 +14,21 @@ const descriptions = {
   board: { label: "Motherboard", text: "The motherboard is the main circuit board. It connects the processor, memory, storage and other parts so they can work together. It carries power and signals between them." },
   soc: { label: "Processor (CPU / SoC)", text: "The SoC, or system on a chip, is the brain of the phone. It holds the CPU, which runs the apps and the operating system, together with the graphics and modem circuits on one chip. The four blue squares on the model show the CPU cores." },
   ram: { label: "RAM", text: "RAM is the short-term memory of the phone. It holds the apps and data you are using right now so the processor can reach them quickly. It is cleared when the phone turns off." },
-  storage: { label: "Storage", text: "The storage chip keeps your files, photos, apps and the operating system. Unlike RAM, it keeps its data when the phone is off. It is the number you see as 128 GB or 256 GB." }
+  storage: { label: "Storage", text: "The storage chip keeps your files, photos, apps and the operating system. Unlike RAM, it keeps its data when the phone is off. It is the number you see as 128 GB or 256 GB." },
+  camera: { label: "Back camera", text: "The back camera takes photos and videos. Its two lenses focus light onto image sensors, and the flash next to them adds light in dark places. The raised bump holds the lenses and the sensors behind them." },
+  frontcam: { label: "Front camera", text: "The front camera sits in a small hole in the screen. It is used for selfies and video calls. On some phones it also helps with face unlock." },
+  sim: { label: "SIM tray", text: "The SIM tray holds the SIM card. The SIM card identifies you to the mobile network so you can call, text and use mobile data. The tray slides out of the side of the frame." },
+  speaker: { label: "Speaker", text: "The speaker plays sound such as music, ringtones and the other person's voice on speakerphone. It turns electrical signals into vibrations of the air." },
+  mic: { label: "Microphone", text: "The microphone picks up your voice for calls, recordings and voice assistants. It turns sound into an electrical signal the phone can process." },
+  vibration: { label: "Vibration motor", text: "The vibration motor makes the phone buzz for calls, alerts and touch feedback. It moves a small weight to shake the phone." }
 };
 
 const categories = {
   "Shell": ["display", "back", "frame"],
   "Power": ["battery", "coil", "port"],
-  "Brain": ["board", "soc", "ram", "storage"]
+  "Brain": ["board", "soc", "ram", "storage"],
+  "Cameras": ["camera", "frontcam"],
+  "Controls": ["sim", "speaker", "mic", "vibration"]
 };
 
 const parts = {};
@@ -153,7 +161,7 @@ loader.load(
   }
 );
 
-const backSide = ["battery", "coil"];
+const backSide = ["battery", "coil", "camera"];
 
 function focusOn(part, name) {
   let direction = camera.position.clone().sub(controls.target).normalize();
@@ -168,6 +176,9 @@ function focusOn(part, name) {
     distance = Math.max(distance, 2);
     if (backSide.indexOf(name) !== -1) {
       direction = new THREE.Vector3(0, 0.3, -1).normalize();
+    }
+    if (name === "sim") {
+      direction = new THREE.Vector3(-1, 0.2, 0.3).normalize();
     }
   }
 

@@ -15,6 +15,10 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   min-height: 100vh;
   display: flex;
@@ -26,11 +30,16 @@ body {
 }
 
 .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 18px 32px;
+  padding: 16px 32px;
   border-bottom: 1px solid var(--line);
+  background: rgba(11, 13, 18, 0.88);
+  backdrop-filter: blur(8px);
 }
 
 .brand {
@@ -40,39 +49,28 @@ body {
   letter-spacing: 0.02em;
 }
 
-.tag {
-  font-size: 13px;
+.nav a {
+  margin-left: 24px;
+  font-size: 14px;
   color: var(--muted);
+  text-decoration: none;
 }
 
-.stage {
-  flex: 1;
-  display: grid;
-  grid-template-columns: 1fr 380px;
-  gap: 24px;
-  padding: 24px 32px 32px;
+.nav a:hover {
+  color: var(--text);
 }
 
-.viewer-card {
-  position: relative;
-  min-height: 580px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  background: radial-gradient(circle at 50% 45%, #2a3350 0%, #12151d 70%);
+.hero,
+.stage,
+.steps,
+.footer {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
 }
 
-#viewer {
-  position: absolute;
-  inset: 0;
-}
-
-.hero-text {
-  position: absolute;
-  top: 32px;
-  left: 36px;
-  z-index: 1;
-  pointer-events: none;
+.hero {
+  padding: 56px 32px 24px;
 }
 
 .eyebrow {
@@ -84,24 +82,45 @@ body {
   color: var(--accent);
 }
 
-.hero-text h1 {
+.hero h1 {
   font-family: "Space Grotesk", Arial, sans-serif;
-  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
   font-weight: 700;
   line-height: 1.05;
 }
 
 .lead {
-  max-width: 260px;
-  margin-top: 12px;
-  font-size: 15px;
+  max-width: 560px;
+  margin-top: 16px;
+  font-size: 17px;
   color: var(--muted);
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 24px;
+  padding: 16px 32px 32px;
+}
+
+.viewer-card {
+  position: relative;
+  min-height: 620px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: radial-gradient(circle at 50% 45%, #2a3350 0%, #12151d 70%);
+}
+
+#viewer {
+  position: absolute;
+  inset: 0;
 }
 
 .hint {
   position: absolute;
-  left: 36px;
-  bottom: 24px;
+  left: 28px;
+  bottom: 20px;
   z-index: 1;
   font-size: 13px;
   color: var(--muted);
@@ -109,6 +128,7 @@ body {
 }
 
 #panel {
+  max-height: 700px;
   padding: 28px;
   overflow-y: auto;
   border: 1px solid var(--line);
@@ -130,10 +150,6 @@ body {
 }
 
 .category-button {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
   padding: 12px 8px;
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -142,16 +158,6 @@ body {
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-}
-
-.category-button svg {
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
 .category-button:hover {
@@ -168,7 +174,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  min-height: 50px;
+  min-height: 44px;
   margin-bottom: 20px;
 }
 
@@ -210,17 +216,77 @@ body {
   color: var(--muted);
 }
 
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 16px 32px 48px;
+}
+
+.step {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.step svg {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 14px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.step h3 {
+  margin-bottom: 6px;
+  font-family: "Space Grotesk", Arial, sans-serif;
+  font-size: 18px;
+}
+
+.step p {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.footer {
+  padding: 24px 32px 40px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+
 @media (max-width: 900px) {
+  .topbar {
+    padding: 14px 16px;
+  }
+
+  .hero {
+    padding: 36px 16px 16px;
+  }
+
   .stage {
     grid-template-columns: 1fr;
     padding: 16px;
   }
 
   .viewer-card {
-    min-height: 420px;
+    min-height: 460px;
   }
 
-  .topbar {
-    padding: 14px 16px;
+  #panel {
+    max-height: none;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+    padding: 16px 16px 40px;
+  }
+
+  .footer {
+    padding: 24px 16px 32px;
   }
 }
