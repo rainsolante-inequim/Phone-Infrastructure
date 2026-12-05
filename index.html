@@ -1,73 +1,476 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inside a Smartphone</title>
+  <meta name="theme-color" content="#101522">
+  <meta name="description" content="Explore the hidden systems and components inside a smartphone through an interactive 3D experience.">
+
+  <title>Smartphone Anatomy — Beyond the Surface</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-  <header class="topbar">
-    <span class="brand">Smartphone Anatomy</span>
-    <nav class="nav">
-      <a href="#viewer-section">Explore</a>
-      <a href="#how">How to use</a>
-    </nav>
-  </header>
-
-  <section class="hero">
-    <p class="eyebrow">Interactive 3D model</p>
-    <h1>Inside a smartphone</h1>
-    <p class="lead">Explore the <span id="part-count">0</span> parts that make a phone work. Rotate it, zoom in and pick any part to see what it does.</p>
-  </section>
-
-  <main class="stage" id="viewer-section">
-    <section class="viewer-card">
-      <div id="viewer"></div>
-      <p class="hint">Drag to rotate &nbsp;·&nbsp; Scroll to zoom</p>
-    </section>
-
-    <aside id="panel">
-      <p class="eyebrow">Explore</p>
-      <h2>Parts</h2>
-      <div id="category-list"></div>
-      <div id="part-list"></div>
-      <div id="description-box">
-        <h3 id="part-name">Select a part</h3>
-        <p id="part-text">Pick a part from the list to see what it does.</p>
-      </div>
-    </aside>
-  </main>
-
-  <section class="steps" id="how">
-    <article class="step">
-      <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/></svg>
-      <h3>Rotate</h3>
-      <p>Drag the phone with your mouse or finger to turn it around and see every side.</p>
-    </article>
-    <article class="step">
-      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-      <h3>Zoom</h3>
-      <p>Scroll or pinch to move closer and look at the small details of each part.</p>
-    </article>
-    <article class="step">
-      <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
-      <h3>Pick a part</h3>
-      <p>Choose a category, then a part. Only that part stays on screen, with a short description.</p>
-    </article>
-  </section>
-
-  <footer class="footer">
-    <p>Smartphone Anatomy &nbsp;·&nbsp; Research defense project &nbsp;·&nbsp; Built with three.js</p>
-  </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a href="#" class="logo">
+      <span class="logo-mark">S.</span>
+      <span>SMARTPHONE <strong>ANATOMY</strong></span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#visual-language">Visual Identity</a>
+      <a href="#viewer-section">Explore</a>
+      <a href="#how">How it works</a>
+    </nav>
+
+    <a href="#viewer-section" class="nav-cta">EXPLORE DEVICE <span>↗</span></a>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow"><span class="eyebrow-line"></span> INTERACTIVE 3D EXPERIENCE / 001</p>
+
+        <h1>
+          Beyond the<br>
+          <em>surface.</em>
+        </h1>
+
+        <p class="hero-description">
+          Every smartphone holds a complex world beneath its surface.
+          Discover the components, systems, and technology that make
+          your everyday device work.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#viewer-section" class="primary-button">EXPLORE THE DEVICE <span>↗</span></a>
+          <span class="hero-caption">A CLOSER LOOK AT WHAT'S INSIDE.</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+        <div class="hero-orbit orbit-three"></div>
+
+        <div class="hero-device">
+          <div class="device-frame">
+            <div class="device-screen">
+              <span>01</span>
+              <span>ANATOMY</span>
+              <div class="device-screen-line"></div>
+              <strong>INSIDE<br>THE<br>DEVICE.</strong>
+              <small>FIG. 001</small>
+            </div>
+          </div>
+        </div>
+
+        <span class="hero-coordinate coordinate-one">14°35' / 120°58'</span>
+        <span class="hero-coordinate coordinate-two">SYSTEMS / 001</span>
+      </div>
+
+      <div class="hero-bottom">
+        <span>DESIGN / ENGINEERING / TECHNOLOGY</span>
+        <span>SCROLL TO DISCOVER ↓</span>
+      </div>
+    </section>
+
+    <section class="intro-strip">
+      <div>
+        <span class="intro-number">01</span>
+        <p>ONE DEVICE</p>
+      </div>
+
+      <div>
+        <span class="intro-number">02</span>
+        <p>MULTIPLE SYSTEMS</p>
+      </div>
+
+      <div>
+        <span class="intro-number">03</span>
+        <p>COUNTLESS COMPONENTS</p>
+      </div>
+    </section>
+
+    <section class="visual-language" id="visual-language">
+
+      <div class="visual-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> VISUAL IDENTITY / 01</p>
+          <h2>Designed to<br><em>reveal more.</em></h2>
+        </div>
+        <p>
+          A visual language inspired by technology, precision,
+          and the intricate details hidden inside everyday devices.
+        </p>
+      </div>
+
+      <div class="type-showcase">
+
+        <div class="showcase-meta">
+          <span>01 / TYPOGRAPHY</span>
+          <span>TYPE AS AN EXPRESSION</span>
+        </div>
+
+        <div class="type-main">
+          <div class="type-label">DISPLAY STUDY — 001</div>
+
+          <h3>
+            Technology<br>
+            <span class="type-serif">has a</span><br>
+            <span class="type-outline">structure.</span>
+          </h3>
+
+          <div class="type-footer">
+            <span>SPACE GROTESK × PLAYFAIR DISPLAY</span>
+            <span>DISPLAY / EDITORIAL</span>
+          </div>
+        </div>
+
+        <div class="type-side">
+          <div class="type-sample">
+            <span class="sample-label">01 — DISPLAY</span>
+            <strong>Ab<span>g</span></strong>
+            <p>SPACE GROTESK</p>
+            <small>MODERN · TECHNICAL · DIRECT</small>
+          </div>
+
+          <div class="type-sample serif-sample">
+            <span class="sample-label">02 — EDITORIAL</span>
+            <strong>Ag</strong>
+            <p>PLAYFAIR DISPLAY</p>
+            <small>EXPRESSIVE · CONTRAST · CHARACTER</small>
+          </div>
+
+          <div class="type-sample mono-sample">
+            <span class="sample-label">03 — INFORMATION</span>
+            <strong>01 / 001</strong>
+            <p>DM MONO</p>
+            <small>LABELS · DATA · DETAILS</small>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="color-showcase">
+
+        <div class="showcase-meta">
+          <span>02 / COLOR SYSTEM</span>
+          <span>CONTRAST & BALANCE</span>
+        </div>
+
+        <div class="color-composition">
+
+          <div class="color-poster">
+            <div class="poster-top">
+              <span>SMARTPHONE ANATOMY</span>
+              <span>COLOR STUDY / 2026</span>
+            </div>
+
+            <div class="poster-title">
+              <span>BEYOND</span>
+              <span class="poster-cream">THE</span>
+              <span class="poster-blue">SURFACE.</span>
+            </div>
+
+            <div class="poster-circle"></div>
+            <div class="poster-line"></div>
+
+            <div class="poster-bottom">
+              <span>FORM / FUNCTION / TECHNOLOGY</span>
+              <span>FIG. 002</span>
+            </div>
+          </div>
+
+          <div class="color-details">
+
+            <div class="color-intro">
+              <span>THE PALETTE</span>
+              <h3>Color gives<br><em>technology character.</em></h3>
+              <p>
+                A balance of deep backgrounds, warm neutrals,
+                and vivid accents creates a visual identity
+                that feels technical without becoming cold.
+              </p>
+            </div>
+
+            <div class="palette-grid">
+              <div class="palette-color palette-navy">
+                <span>01</span>
+                <strong>DEEP NAVY</strong>
+                <small>#101522</small>
+              </div>
+
+              <div class="palette-color palette-cream">
+                <span>02</span>
+                <strong>WARM CREAM</strong>
+                <small>#F0E4CA</small>
+              </div>
+
+              <div class="palette-color palette-blue">
+                <span>03</span>
+                <strong>SOFT BLUE</strong>
+                <small>#779CFF</small>
+              </div>
+
+              <div class="palette-color palette-violet">
+                <span>04</span>
+                <strong>VIOLET</strong>
+                <small>#A88BFF</small>
+              </div>
+
+              <div class="palette-color palette-pink">
+                <span>05</span>
+                <strong>SOFT PINK</strong>
+                <small>#ED91BD</small>
+              </div>
+
+              <div class="palette-color palette-orange">
+                <span>06</span>
+                <strong>WARM ORANGE</strong>
+                <small>#FFB879</small>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="image-showcase">
+
+        <div class="showcase-meta">
+          <span>03 / IMAGE & COMPOSITION</span>
+          <span>FORM STUDIES</span>
+        </div>
+
+        <div class="image-grid">
+
+          <div class="image-feature">
+            <img
+              src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=1200&q=85"
+              alt="Close-up of a smartphone"
+            >
+            <div class="image-overlay">
+              <span>FIG. 003 — HARDWARE STUDY</span>
+              <h3>Form meets<br><em>function.</em></h3>
+            </div>
+            <span class="image-number">01</span>
+          </div>
+
+          <div class="image-stack">
+
+            <div class="image-secondary">
+              <img
+                src="https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=800&q=85"
+                alt="Smartphone camera and hardware details"
+              >
+              <div class="image-secondary-caption">
+                <span>02 / COMPONENT DETAIL</span>
+                <strong>Precision in every part.</strong>
+              </div>
+            </div>
+
+            <div class="composition-note">
+              <span>COMPOSITION / 003</span>
+              <p>
+                Every detail has a place.
+                Every element contributes
+                to the whole.
+              </p>
+              <strong>LESS, BUT<br>MORE INTENTIONAL.</strong>
+              <span class="note-symbol">✳</span>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <div class="visual-ending">
+        <span>VISUAL IDENTITY / COMPLETE</span>
+        <p>One device. <em>Many systems.</em> One connected experience.</p>
+        <span>SCROLL TO EXPLORE ↓</span>
+      </div>
+
+    </section>
+
+    <section class="explorer-section" id="viewer-section">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> INTERACTIVE EXPLORER / 02</p>
+          <h2>Explore what's<br><em>inside.</em></h2>
+        </div>
+
+        <p>
+          Select a category to explore its components.
+          Choose an individual part to inspect its position
+          and learn about its function.
+        </p>
+      </div>
+
+      <div class="explorer-layout">
+
+        <div class="viewer-container">
+
+          <div class="viewer-top">
+            <span>3D MODEL / SMARTPHONE</span>
+            <span>INTERACTIVE VIEWPORT</span>
+          </div>
+
+          <div id="viewer">
+
+            <div class="viewer-arrows">
+              <button id="carousel-prev" type="button" aria-label="Previous component">←</button>
+              <button id="carousel-next" type="button" aria-label="Next component">→</button>
+            </div>
+
+            <div class="viewer-counter">
+              <span id="carousel-category">SELECT A CATEGORY</span>
+              <span id="carousel-position">00 / 00</span>
+            </div>
+
+          </div>
+
+          <div class="viewer-bottom">
+            <span>DRAG TO ROTATE</span>
+            <span>SCROLL TO ZOOM</span>
+            <button id="reset-phone" type="button">RESET VIEW ↺</button>
+          </div>
+
+        </div>
+
+        <aside id="panel">
+
+          <div class="panel-heading">
+            <span>COMPONENT INDEX / 001</span>
+            <h3>Device<br><em>systems.</em></h3>
+            <p>Choose a category to reveal its components.</p>
+          </div>
+
+          <div class="panel-section">
+            <div class="panel-label">
+              <span>01 / CATEGORY</span>
+              <span>SELECT SYSTEM</span>
+            </div>
+
+            <div id="category-list"></div>
+          </div>
+
+          <div class="panel-section">
+            <div class="panel-label">
+              <span>02 / COMPONENTS</span>
+              <span id="part-count">0 PARTS</span>
+            </div>
+
+            <div id="part-list"></div>
+          </div>
+
+          <div class="description-box" id="description-box">
+            <span class="description-label">COMPONENT INFORMATION</span>
+            <h3 id="part-name">Select a component</h3>
+            <p id="part-text">
+              Choose a category and select a component to discover
+              its function and location inside the smartphone.
+            </p>
+          </div>
+
+        </aside>
+
+      </div>
+
+      <div class="explorer-footer">
+        <span>SMARTPHONE ANATOMY / INTERACTIVE MODEL</span>
+        <span>EXPLORE EVERY LAYER.</span>
+      </div>
+
+    </section>
+
+    <section class="how-section" id="how">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> THE PROCESS / 03</p>
+          <h2>Understand the<br><em>technology.</em></h2>
+        </div>
+
+        <p>
+          A closer look at the parts that work together
+          to make a smartphone function as one device.
+        </p>
+      </div>
+
+      <div class="how-grid">
+
+        <article class="how-card">
+          <span class="how-number">01</span>
+          <div class="how-icon">⌖</div>
+          <h3>Choose a system.</h3>
+          <p>
+            Start by selecting a smartphone category to see
+            the different systems inside the device.
+          </p>
+        </article>
+
+        <article class="how-card">
+          <span class="how-number">02</span>
+          <div class="how-icon">◈</div>
+          <h3>Inspect a component.</h3>
+          <p>
+            Select an individual component to focus the
+            3D model and locate its position.
+          </p>
+        </article>
+
+        <article class="how-card">
+          <span class="how-number">03</span>
+          <div class="how-icon">◎</div>
+          <h3>Learn its function.</h3>
+          <p>
+            Read the component description to understand
+            its purpose and how it contributes to the device.
+          </p>
+        </article>
+
+      </div>
+
+    </section>
+
+    <section class="closing-section">
+      <p class="eyebrow"><span class="eyebrow-line"></span> END OF EXPLORATION / 004</p>
+      <h2>There's more<br>beneath the <em>surface.</em></h2>
+      <p>
+        Every component has a purpose. Every system has a role.
+        Together, they create the technology we use every day.
+      </p>
+      <a href="#viewer-section" class="primary-button">EXPLORE AGAIN <span>↗</span></a>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <a href="#" class="logo">
+      <span class="logo-mark">S.</span>
+      <span>SMARTPHONE <strong>ANATOMY</strong></span>
+    </a>
+
+    <span>DESIGNED TO REVEAL WHAT'S INSIDE.</span>
+    <span>© 2026 SMARTPHONE ANATOMY</span>
+  </footer>
+
   <script src="app.js"></script>
 
 </body>
