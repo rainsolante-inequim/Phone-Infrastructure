@@ -275,6 +275,10 @@ loader.load(
 
         makeCategoryButtons();
         showCategory("Shell");
+        showAllParts = true;
+        nameBox.textContent = "Full device";
+        textBox.textContent = "All the components are assembled. Choose a category to explore its parts, then select one to learn what it does.";
+        updateModelVisibility();
     },
 
     undefined,
@@ -525,17 +529,17 @@ carouselNext.addEventListener("click", function () {
 function resetPhoneView() {
     selectedName = null;
     currentPartIndex = -1;
-    showAllParts = false;
+    showAllParts = true;
     currentCategory = "Shell";
 
     resetCameraPosition();
 
     controls.autoRotate = true;
 
-    nameBox.textContent = "Shell Overview";
+    nameBox.textContent = "Full device";
 
     textBox.textContent =
-        "Explore the components in this category. Select a component to learn more about its location and function.";
+        "All the components are assembled. Choose a category to explore its parts, then select one to learn what it does.";
 
     updateModelVisibility();
 
